@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<title>rozkwit</title>
+<meta name="theme-color" content="#0c090b" />
+<meta name="description" content="Twój plan: trening, rutyna, dieta i pielęgnacja." />
+<!-- iOS: dodawanie do ekranu głównego -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="rozkwit" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<style>
+  html,body{margin:0;background:#0c090b;color:#ece5ea;font-family:system-ui,-apple-system,sans-serif;}
+  #root{min-height:100vh;}
+  #boot{position:fixed;inset:0;display:grid;place-items:center;color:#998a96;font-size:14px;}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.460.0?external=react,react-dom"
+  }
+}
+</script>
+</head>
+<body>
+<div id="root"><div id="boot">Ładowanie…</div></div>
+<script type="module">
+  import React from "react";
+  import { createRoot } from "react-dom/client";
+  import App from "./app.js";
+  const boot = document.getElementById("boot"); if (boot) boot.remove();
+  createRoot(document.getElementById("root")).render(React.createElement(App));
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  }
+</script>
+</body>
+</html>
